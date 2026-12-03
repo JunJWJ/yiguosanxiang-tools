@@ -539,16 +539,6 @@
       line-height: 1.55;
     }
 
-    .tool-url-preview {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: #9ca3af;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
     .tool-footer {
       display: flex;
       align-items: center;
@@ -1566,7 +1556,6 @@
             <div class="tool-body">
               <h3 class="tool-title">${escapeHtml(tool.name)}</h3>
               <p class="tool-desc">${escapeHtml(tool.description || "點選下方按鈕開啟此餐廳小工具。")}</p>
-              <div class="tool-url-preview" title="${escapeHtml(safeUrl)}">${escapeHtml(formatDisplayUrl(safeUrl))}</div>
             </div>
 
             <div class="tool-footer">
