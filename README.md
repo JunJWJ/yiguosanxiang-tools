@@ -1,31 +1,24 @@
 # 一鍋三饗 旗艦店｜餐廳小工具
 
-集中管理餐廳各項日常營運網頁工具的入口頁面，支援手機、平板與電腦瀏覽。
+集中管理餐廳各項日常營運網頁工具的入口頁面，支援 **Google 試算表即時雲端同步**與**管理密碼鎖**。
+
+- **線上網頁**：https://junjwj.github.io/yiguosanxiang-tools/
+- **對應 Google 試算表**：https://docs.google.com/spreadsheets/d/1uBnbzto03VQ7ItJMfuI90wgaPSr96YpxEWbeWktZ82g/edit
 
 ## 目前收錄工具
 
 - **外場清潔表**：https://junjwj.github.io/yiguosanxiang-cleaning/
 - **內場清潔表**：https://junjwj.github.io/yiguosanxiang-kitchen-cleaning/
 
-## 日後如何新增新工具
+## 啟用 Google 試算表即時同步步驟
 
-### 方式一：永久同步給所有門市裝置（推薦）
-打開 `index.html`，找到 `DEFAULT_TOOLS` 陣列並新增一筆物件即可，例如：
+1. 開啟對應的 Google 試算表，點選上方選單「**擴充功能**」→「**Apps Script**」。
+2. 將 [gas-backend.gs](./gas-backend.gs) 的全部程式碼複製覆蓋貼上並儲存（`Ctrl+S`）。
+3. 點右上角「**部署**」→「**新增部署作業**」→ 類型選擇「**網頁應用程式**」。
+4. 執行身分選擇「**我**」，誰可以存取選擇「**所有人**」→ 點「**部署**」並完成授權。
+5. 複製產生的 `/exec` 網址，填入 `index.html` 的 `DEFAULT_GAS_URL` 並推送更新（或在網頁頁尾「**雲端試算表設定**」貼上）。
 
-```js
-{
-  id: "daily-order",
-  name: "每日叫貨表",
-  url: "https://junjwj.github.io/...",
-  category: "內場",
-  tag: "庫存採購",
-  description: "每日食材盤點與叫貨紀錄。",
-  color: "indigo", // 可選: teal, amber, indigo, rose, green, slate
-  icon: "package"  // 可選: sparkles, flame, clipboard, calendar, package, calculator, users, link
-}
-```
+## 管理與安全
 
-### 方式二：直接在網頁上新增並匯出設定碼（需管理密碼）
-1. 點擊網頁右上角「**新增小工具**」或虛線新增卡片，輸入管理密碼即可在本機瀏覽器新增、編輯或刪除工具（重整網頁或點右上角「**管理已解鎖・上鎖**」即會自動重新鎖定）。
-2. 點擊網頁右下角「**匯出設定碼**」，複製整段 `DEFAULT_TOOLS` 取代 `index.html` 中的設定後推送至 GitHub Pages，所有門市夥伴即可同步看到。
-3. 如需修改管理密碼，請調整 `index.html` 內的 `ADMIN_PASSCODE` 設定值。
+- 新增、編輯、刪除、調整排序與雲端設定皆受管理密碼保護（預設與 `gas-backend.gs` 伺服器端同步驗證）。
+- 在試算表的 `工具清單` 分頁直接編輯，或在網頁輸入管理密碼後操作，兩邊都會即時同步。
